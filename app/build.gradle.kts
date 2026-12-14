@@ -225,6 +225,8 @@ dependencies {
 // Robolectric resolves Android runtime jars itself (outside Gradle dependency resolution).
 // Its legacy repo1 endpoint rejects cold GitHub-hosted runners with HTTP 403.
 tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    maxHeapSize = "1536m"
+    maxParallelForks = 1
     systemProperty(
         "robolectric.dependency.repo.url",
         "https://maven-central.storage-download.googleapis.com/maven2/"

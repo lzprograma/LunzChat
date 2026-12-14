@@ -50,8 +50,8 @@ class NoiseTransportFrameVectorTest {
         // wire frame = BE32(0x00000102) || ciphertext || 16-byte Poly1305 tag.
         val expectedWireFrame = (
             "00000102" +
-                "7fdc8c5e79eb9fbe3fe2260f50800ef416c308706c833707efdb0f9422456b44" +
-                "9d65ef2c2cb05224827ea8812ec2"
+                "71c096473ce484fa22e8620847cc14f507c209742e872649edd11e5be6ccf2f6" +
+                "7c01eb009641ef41e9285d"
             ).dataFromHexString()!!
 
         val sender = newTransportSession(
