@@ -234,8 +234,8 @@
   <string name="cancel_lower">Cancel</string>
 
   <!-- APK Sharing -->
-  <string name="share_LunzChat_title">Share LunzChat</string>
-  <string name="share_LunzChat_subtitle">Share installation file for offline distribution</string>
+  <string name="share_lunzchat_title">Share LunzChat</string>
+  <string name="share_lunzchat_subtitle">Share installation file for offline distribution</string>
   <string name="share_apk_title">Share LunzChat App</string>
   <string name="share_apk_explanation">This will share the LunzChat installation file(s) so others can install the app without internet access. Perfect for mesh network expansion!</string>
   <string name="share_apk_receiver_instructions">The receiver will need to:\n• Enable \"Install from unknown sources\" in Android settings\n• Uninstall LunzChat first if already installed (signatures differ)</string>
@@ -325,8 +325,8 @@
   <string name="hotspot_disconnect_confirm">Disconnect and start</string>
 
   <!-- APK Installation -->
-  <string name="install_LunzChat_title">Install Received APK</string>
-  <string name="install_LunzChat_subtitle">Install LunzChat from received files</string>
+  <string name="install_lunzchat_title">Install Received APK</string>
+  <string name="install_lunzchat_subtitle">Install LunzChat from received files</string>
   <string name="install_apk_dialog_title">Install LunzChat Update</string>
   <string name="install_apk_dialog_message">Install LunzChat from the received APK file(s)? This allows offline app distribution in mesh networks.</string>
   <string name="install_apk_permission_title">Permission Required</string>
