@@ -1,8 +1,8 @@
 package com.lunz.chat.noise
 
-import com.lunz.chat.noise.southernstorm.protocol.CipherState
-import com.lunz.chat.noise.southernstorm.protocol.HandshakeState
-import com.lunz.chat.noise.southernstorm.protocol.Noise
+import com.lunz.chat.android.noise.southernstorm.protocol.CipherState
+import com.lunz.chat.android.noise.southernstorm.protocol.HandshakeState
+import com.lunz.chat.android.noise.southernstorm.protocol.Noise
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
