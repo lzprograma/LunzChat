@@ -1,6 +1,6 @@
 package com.lunz.chat.noise
 
-import com.lunz.chat.noise.southernstorm.protocol.Noise
+import com.lunz.chat.android.noise.southernstorm.protocol.Noise
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertFalse
