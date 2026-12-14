@@ -1,7 +1,7 @@
 package com.lunz.chat.noise
 
 import android.util.Log
-import com.lunz.chat.noise.southernstorm.protocol.*
+import com.lunz.chat.android.noise.southernstorm.protocol.*
 import java.security.SecureRandom
 
 
