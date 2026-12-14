@@ -5,7 +5,7 @@ import android.util.Log
 import com.lunz.chat.identity.SecureIdentityStateManager
 import com.lunz.chat.util.toHexString
 import com.lunz.chat.mesh.PeerFingerprintManager
-import com.lunz.chat.noise.southernstorm.protocol.Noise
+import com.lunz.chat.android.noise.southernstorm.protocol.Noise
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.concurrent.ConcurrentHashMap
