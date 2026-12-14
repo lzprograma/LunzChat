@@ -155,7 +155,7 @@ class MeshForegroundServiceStartupTest {
         return spy(Robolectric.buildService(MeshForegroundService::class.java).get()).apply {
             doReturn("Lunz").whenever(this).getString(R.string.app_name)
             doReturn("Mesh running").whenever(this).getString(R.string.mesh_service_notification_content, 0)
-            doReturn("Quit").whenever(this).getString(R.string.notification_action_quit_bitchat)
+            doReturn("Quit").whenever(this).getString(R.string.notification_action_quit_lunzchat)
         }
     }
 
