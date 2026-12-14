@@ -392,7 +392,7 @@ class NoiseEncryptionService(private val context: Context) {
      */
     private fun generateKeyPair(): Pair<ByteArray, ByteArray> {
         try {
-            val dhState = com.lunz.chat.noise.southernstorm.protocol.Noise.createDH("25519")
+            val dhState = Noise.createDH("25519")
             dhState.generateKeyPair()
             
             val privateKey = ByteArray(32)
