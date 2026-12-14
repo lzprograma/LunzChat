@@ -182,7 +182,7 @@ tasks.matching { it.name.contains("UnitTest", ignoreCase = true) }.configureEach
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(17)
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_11)
     }
