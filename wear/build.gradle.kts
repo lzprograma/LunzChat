@@ -67,7 +67,7 @@ android {
 
 // Robolectric downloads its Android runtime outside Gradle dependency resolution.
 tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
-    systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
+    systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
 }
 
 composeCompiler {
