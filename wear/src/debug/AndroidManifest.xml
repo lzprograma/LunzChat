@@ -2,10 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <receiver
-            android:name="com.bitchat.watch.testhook.WearTestHookReceiver"
+            android:name="com.lunz.chat.watch.testhook.WearTestHookReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.bitchat.watch.TEST_HOOK" />
+                <action android:name="com.lunz.chat.watch.TEST_HOOK" />
             </intent-filter>
         </receiver>
     </application>

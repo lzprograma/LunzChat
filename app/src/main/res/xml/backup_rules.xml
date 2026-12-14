@@ -4,8 +4,8 @@
   on these releases, so this file is a second line of defence rather than the primary one — but
   it must not disagree with data_extraction_rules.xml about what is sensitive.
 
-  Deny-by-default for the same reason: the previous list named "bitchat_crypto.xml", which
-  EncryptionService stopped using when it moved to "bitchat_crypto_secure".
+  Deny-by-default for the same reason: the previous list named "lunzchat_crypto.xml", which
+  EncryptionService stopped using when it moved to "lunzchat_crypto_secure".
 -->
 <full-backup-content>
     <exclude domain="root" path="." />

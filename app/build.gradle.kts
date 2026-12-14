@@ -27,7 +27,7 @@ require(
 }
 
 android {
-    namespace = "com.bitchat.android"
+    namespace = "com.lunz.chat"
     compileSdk = libs.versions.compileSdk.get().toInt()
     buildToolsVersion = libs.versions.buildTools.get()
     if (releaseUiTests) testBuildType = "release"
@@ -45,11 +45,11 @@ android {
         )
 
         testInstrumentationRunner = if (composerUiTests) {
-            "com.bitchat.android.ui.ComposerPanicTestRunner"
+            "com.lunz.chat.ui.ComposerPanicTestRunner"
         } else if (releaseUiTests) {
-            "com.bitchat.android.ui.ReleaseScannerTestRunner"
+            "com.lunz.chat.ui.ReleaseScannerTestRunner"
         } else {
-            "com.bitchat.android.ui.PerformanceTestRunner"
+            "com.lunz.chat.ui.PerformanceTestRunner"
         }
         vectorDrawables {
             useSupportLibrary = true

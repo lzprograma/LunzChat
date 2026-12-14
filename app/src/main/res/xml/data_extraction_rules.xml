@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  None of bitchat's app-private storage may leave the device.
+  None of lunzchat's app-private storage may leave the device.
 
   These rules are deny-by-default on purpose. An allow-by-default list that names individual
-  files goes stale the moment storage is renamed or added, which is how "bitchat_crypto.xml"
+  files goes stale the moment storage is renamed or added, which is how "lunzchat_crypto.xml"
   came to be excluded here after EncryptionService had already moved to
-  "bitchat_crypto_secure", leaving the live key store, "bitchat_identity", and
+  "lunzchat_crypto_secure", leaving the live key store, "lunzchat_identity", and
   "private_conversations.db" eligible.
 
   android:allowBackup="false" covers cloud backup, but for apps targeting Android 12 (API 31)

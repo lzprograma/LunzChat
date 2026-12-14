@@ -1,105 +1,76 @@
-<img width="256" height="256" alt="icon_128x128@2x" src="https://github.com/user-attachments/assets/90133f83-b4f6-41c6-aab9-25d0859d2a47" />
+# LunzChat for Android
 
-## bitchat for Android
+LunzChat é um app de mensageria descentralizada ponto a ponto com arquitetura de transporte dupla: malha Bluetooth local para comunicação offline e protocolo Nostr pela internet para alcance global. Sem contas, sem números de telefone, sem servidores centrais.
 
-A decentralized peer-to-peer messaging app with dual transport architecture: local Bluetooth mesh networks for offline communication and internet-based Nostr protocol for global reach. No accounts, no phone numbers, no central servers.
+O LunzChat é baseado no [bitchat-android](https://github.com/permissionlesstech/bitchat-android) (domínio público), mantendo total compatibilidade de protocolo com a malha original.
 
-This is the Android implementation of bitchat, fully protocol-compatible with the [iOS version](https://github.com/permissionlesstech/bitchat) for cross-platform mesh communication.
-
-[bitchat.free](http://bitchat.free)
-
-[GitHub Releases](https://github.com/permissionlesstech/bitchat-android/releases)
-
-[<img alt="Get it on Google Play" height="60" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"/>](https://play.google.com/store/apps/details?id=com.bitchat.droid)
-
-## See it in action
+## Veja em ação
 
 <table>
   <tr>
-    <th>Offline mesh conversation</th>
-    <th>Geohash globe picker</th>
+    <th>Conversa mesh offline</th>
+    <th>Selecionador de geohash</th>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/readme-mesh-chat.png" alt="Active four-peer Bitchat mesh conversation with an image, voice messages, and text messages" width="360"/></td>
-    <td><img src="docs/screenshots/readme-geohash-globe.png" alt="Bitchat geohash location picker showing the whole Earth and geohash grid" width="360"/></td>
+    <td><img src="docs/screenshots/readme-mesh-chat.png" alt="Conversa mesh LunzChat com quatro pessoas, imagem, mensagens de voz e texto" width="360"/></td>
+    <td><img src="docs/screenshots/readme-geohash-globe.png" alt="Seletor de localização geohash do LunzChat mostrando a Terra e a grade geohash" width="360"/></td>
   </tr>
 </table>
 
-## License
+## Licença
 
-This project is released into the public domain. See the [LICENSE](LICENSE.md) file for details.
+Este projeto é lançado em domínio público. Veja o arquivo [LICENSE](LICENSE.md) para detalhes.
 
-## Features
+## Funcionalidades
 
-- **Dual Transport Architecture**: Bluetooth LE mesh for offline messaging, Nostr relays for internet-based messaging
-- **Location-Based Channels**: Geographic chat rooms using geohash coordinates over Nostr relays
-- **Intelligent Message Routing**: Automatically chooses the best transport, with queuing and retry when a peer is unreachable
-- **End-to-End Encryption**: [Noise Protocol](https://noiseprotocol.org) (XX pattern, X25519 + ChaCha20-Poly1305) for private messages over the mesh
-- **Decentralized Mesh Network**: Automatic peer discovery and multi-hop relay over Bluetooth LE (max 7 hops)
-- **Wi-Fi Aware Transport**: Higher-bandwidth local mesh on supported devices
-- **Channel Chats**: Topic-based group messaging with optional password protection (Argon2id + AES-256-GCM)
-- **IRC-Style Commands**: Familiar `/join`, `/msg`, `/who` style interface
-- **Tor Support**: Built-in Tor (Arti) for private internet connectivity
-- **Emergency Wipe**: Triple-tap to instantly clear all data
-- **Cross-Platform**: Binary protocol compatible with bitchat on iOS and macOS
+- **Arquitetura de Transporte Dupla**: malha Bluetooth LE para mensagens offline, relays Nostr para mensagens pela internet
+- **Canais por Localização**: salas de chat geográficas usando coordenadas geohash sobre relays Nostr
+- **Roteamento Inteligente de Mensagens**: escolhe automaticamente o melhor transporte, com fila e nova tentativa quando uma pessoa está inacessível
+- **Criptografia Ponta a Ponta**: [Noise Protocol](https://noiseprotocol.org) (padrão XX, X25519 + ChaCha20-Poly1305) para mensagens privadas na malha
+- **Rede Mesh Descentralizada**: descoberta automática de pessoas e retransmissão multi-salto por Bluetooth LE (máximo de 7 saltos)
+- **Transporte Wi-Fi Aware**: malha local de maior banda em dispositivos compatíveis
+- **Chats de Canal**: mensagens em grupo por tópico com proteção opcional por senha (Argon2id + AES-256-GCM)
+- **Comandos Estilo IRC**: interface familiar com `/join`, `/msg`, `/who`
+- **Suporte a Tor**: Tor (Arti) embutido para conexão privada à internet
+- **Apagamento de Emergência**: três toques para limpar todos os dados na hora
+- **Multiplataforma**: protocolo binário compatível com bitchat no iOS e macOS
 
-## Technical Architecture
+## Arquitetura Técnica
 
-### Bluetooth Mesh Network (Offline)
+### Rede Mesh Bluetooth (Offline)
 
-- Direct peer-to-peer within Bluetooth range, multi-hop relay through nearby devices
-- Noise Protocol sessions with forward secrecy; peer identities derived from static keys
-- Compact binary packet format with fragmentation, TTL routing, and deduplication
-- Adaptive duty cycling and connection limits for battery efficiency
-- Foreground service keeps the mesh alive within Android background execution limits
+- Conexão direta ponto a ponto dentro do alcance do Bluetooth, retransmissão multi-salto pelos dispositivos próximos
+- Sessões Noise Protocol com sigilo futuro; identidades derivadas das chaves estáticas
+- Formato binário compacto de pacotes com fragmentação, roteamento por TTL e deduplicação
+- Duty cycling adaptativo e limites de conexão para eficiência de bateria
+- Serviço em primeiro plano mantém a malha viva dentro dos limites de execução em segundo plano do Android
 
-### Nostr Protocol (Internet)
+### Protocolo Nostr (Internet)
 
-- Global reach via public relays, geohash-based location channels
-- Private messages fall back to Nostr for mutual favorites when the mesh is unavailable
-- Ephemeral keys per geohash area
+- Alcance global via relays públicos, canais de localização por geohash
+- Mensagens privadas usam Nostr como reserva para favoritos mútuos quando a malha não está disponível
+- Chaves efêmeras por área de geohash
 
-### Android Stack
+### Stack Android
 
 - Kotlin, Jetpack Compose (Material 3), MVVM
-- Coroutines and Flow for all networking and state
-- Core components: `MeshForegroundService` (persistent connectivity), `BluetoothMeshService` / `WifiAwareMeshService` (transports), `UnifiedMeshService` (transport selection), `NoiseSessionManager` (encryption sessions), `MessageRouter` (mesh/Nostr routing with outbox retry)
+- Coroutines e Flow para toda a rede e estado
+- Componentes principais: `MeshForegroundService` (conectividade persistente), `BluetoothMeshService` / `WifiAwareMeshService` (transportes), `UnifiedMeshService` (seleção de transporte), `NoiseSessionManager` (sessões de criptografia), `MessageRouter` (roteamento mesh/Nostr com fila de reenvio)
 
-## Building
+## Compilando
 
-Requires Android Studio and the Android SDK (API 26+).
+Requer Android Studio e o Android SDK (API 26+).
 
 ```bash
-git clone https://github.com/permissionlesstech/bitchat-android.git
-cd bitchat-android
+git clone https://github.com/SEU_USUARIO/LunzChat.git
+cd LunzChat
 ./gradlew assembleDebug
 ```
 
-Install on a connected device:
+Instalar em um dispositivo conectado:
 
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The app requests Bluetooth, location (required for BLE scanning), and notification permissions at runtime.
-
-Release APKs and the Android App Bundle can be rebuilt byte-for-byte in the
-pinned Linux container. Maintainers should follow the
-[Android release guide](docs/maintainer-release-guide.md). See
-[Reproducible builds](docs/reproducible-builds.md) for the build trust model
-and public GitHub/Google Play verification procedures.
-
-## Testing
-
-```bash
-# Unit tests
-./gradlew test
-
-# Lint
-./gradlew lint
-
-# Instrumented tests (requires a device or emulator)
-./gradlew connectedAndroidTest
-```
-
-Note that BLE mesh behavior is difficult to emulate; protocol and session logic is covered by unit tests, while radio-level behavior needs real devices.
+O app solicita permissões de Bluetooth, localização (necessária para scan BLE) e notificações em tempo de execução.
