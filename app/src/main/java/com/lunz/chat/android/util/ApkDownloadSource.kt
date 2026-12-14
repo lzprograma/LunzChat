@@ -85,7 +85,7 @@ enum class ApkDownloadFailureReason(@StringRes val messageRes: Int) {
     UntrustedKey(R.string.prepare_apk_error_untrusted_key),
     NotUniversal(R.string.prepare_apk_error_not_universal),
     ApkUnreadable(R.string.prepare_apk_error_apk_unreadable),
-    NotBitchat(R.string.prepare_apk_error_not_bitchat),
+    NotBitchat(R.string.prepare_apk_error_not_lunzchat),
     NoVersion(R.string.prepare_apk_error_no_version),
     SourceFailed(R.string.prepare_apk_error_source_failed),
     AllSourcesFailed(R.string.prepare_apk_error_all_sources);
