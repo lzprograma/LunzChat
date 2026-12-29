@@ -87,6 +87,8 @@ class PrivateCellularNetworkMonitor(context: Context) : Closeable {
             )
 
             synchronized(lock) {
+                // Ignore callbacks already queued when close() unregisters the listener.
+                if (!isStarted) return
                 networks[network] = info
                 publishLocked()
             }
